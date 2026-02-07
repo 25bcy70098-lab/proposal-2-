@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just One Question ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 22px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4b5c;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #333;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4b5c;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff2e44;
+    }
+
+    #answer {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff4b5c;
+      font-weight: bold;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      animation: fall 3s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hey You ❤️</h1>
+    <p>
+      Somewhere between random talks and endless laughs,  
+      you became my comfort and my favorite thought.
+    </p>
+    <p><strong>So today, I just want to ask…</strong></p>
+    <button onclick="sayYes()">Will you be my boyfriend? 💕</button>
+    <div id="answer"></div>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("answer").innerHTML =
+        "YAYYYY 🥰💖<br>This means more to me than you know!";
+
+      // Confetti effect
+      for (let i = 0; i < 80; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+          ["#ff4b5c", "#ffd166", "#06d6a0", "#4dabf7"][Math.floor(Math.random()*4)];
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
